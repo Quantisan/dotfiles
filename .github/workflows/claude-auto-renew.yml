@@ -27,3 +27,6 @@ jobs:
           # Prints Claude's output so the failing run shows the API error.
           # Safe on a public repo only because the ping runs with no tools.
           show_full_output: true
+          # TEMPORARY: skips the app token exchange, whose default-branch check
+          # blocks runs from this branch. Revert before merging.
+          github_token: ${{ github.token }}

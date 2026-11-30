@@ -3,6 +3,15 @@ model_reasoning_effort = "high"
 approvals_reviewer = "auto_review"
 web_search = "cached"
 personality = "pragmatic"
+developer_instructions = """
+This tool is configured to attribute commits it creates using an RFC-822 Git trailer:
+
+- Git commits: Append a blank line and trailer at the end of every commit message:
+  Assisted-by: Codex
+- Pull requests: Do not append `Generated with ...` or other marketing/attribution footers to PR bodies.
+
+Apply this by default (including when using commit or PR skills) unless the user or repository explicitly asks otherwise. Never use `Co-Authored-By:` or `Signed-off-by:` for AI attribution.
+"""
 
 [agents]
 default_subagent_model = "gpt-6-luna"

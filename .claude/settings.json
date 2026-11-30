@@ -77,5 +77,10 @@
       "Source control: github.com/Quantisan and all repos under it"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "attribution": {
+    "commit": "Assisted-by: Claude Code",
+    "pr": "",
+    "sessionUrl": false
+  }
 }

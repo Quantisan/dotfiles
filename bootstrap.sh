@@ -112,6 +112,7 @@ function doIt() {
         ## Set up Antigravity (agy) config
         link "$repo_dir/.gemini/antigravity-cli/personal.settings.json" ~/.gemini/antigravity-cli/personal.settings.json
         link "$repo_dir/.gemini/antigravity-cli/statusline.clj" ~/.gemini/antigravity-cli/statusline.clj
+        link "$repo_dir/.gemini/config/GEMINI.md" ~/.gemini/config/GEMINI.md
         link "$repo_dir/.gemini/config/config.json" ~/.gemini/config/config.json
         link "$repo_dir/.gemini/config/mcp_config.json" ~/.gemini/config/mcp_config.json
 

@@ -3,6 +3,16 @@ model_reasoning_effort = "high"
 approvals_reviewer = "auto_review"
 web_search = "cached"
 personality = "pragmatic"
+developer_instructions = """
+This tool is configured to attribute commits and pull requests it creates:
+
+- Git commits: Append a blank line and trailer at the end of every commit message:
+  Co-Authored-By: Codex <noreply@openai.com>
+- Pull requests: Append a blank line and footer at the end of every PR body:
+  Generated with [Codex](https://openai.com/codex)
+
+Apply these by default (including when using commit or PR skills) unless the user or repository explicitly asks to omit attribution.
+"""
 
 [agents]
 default_subagent_model = "gpt-6-luna"

@@ -1,6 +1,6 @@
 {
   "model": "Orchestrator (Neon)",
-  "colorScheme": "solarized light",
+  "colorScheme": "terminal",
   "statusLine": {
     "type": "command",
     "command": "/opt/homebrew/bin/bb ~/.gemini/antigravity-cli/statusline.clj",

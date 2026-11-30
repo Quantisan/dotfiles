@@ -24,6 +24,3 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: "ping"
           claude_args: '--model haiku --max-turns 1 --tools "" --disable-slash-commands --no-session-persistence'
-          # Prints Claude's output so the failing run shows the API error.
-          # Safe on a public repo only because the ping runs with no tools.
-          show_full_output: true

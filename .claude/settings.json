@@ -58,7 +58,6 @@
     }
   },
   "autoCompactWindow": 400000,
-  "advisorModel": "fable",
   "askUserQuestionTimeout": "never",
   "tui": "default",
   "voice": {

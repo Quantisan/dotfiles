@@ -58,6 +58,8 @@ function doIt() {
                 ':!bootstrap.sh'
                 ':!brew.sh'
                 ':!git-setup.sh'
+                ':!launch-agents.sh'
+                ':!launch-agents/'
                 ':!README.md'
                 ':!CLAUDE.md'
                 ':!AGENTS.md'

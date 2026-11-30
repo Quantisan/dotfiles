@@ -36,7 +36,7 @@ Configures macOS system preferences (Finder, Dock, keyboard, etc.).
 ./launch-agents.sh
 ```
 Symlinks LaunchAgent plist files to `~/Library/LaunchAgents/` and loads them. Currently manages:
-- `claude-auto-renew` - Pings Claude CLI Monday-Saturday at 4:30 AM to maintain session
+- `agy-auto-renew` - Pings Antigravity CLI Monday-Friday at 4:30 AM (catching up on wake if asleep) to start the 5h Gemini quota window
 
 For force setup without confirmation:
 ```bash
@@ -77,11 +77,11 @@ The `launch-agents.sh` script manages macOS LaunchAgents that run scheduled task
 launch-agents/ -> symlinked to ~/Library/LaunchAgents/
 ```
 
-**claude-auto-renew** (`com.quantisan.claude-auto-renew.plist`):
-- Runs Monday-Saturday at 4:30 AM
-- Executes `echo "ping" | claude -p` to keep Claude CLI session alive
-- Logs to `~/.claude-cron.log`
-- Prevents session expiration for daily Claude CLI usage
+**agy-auto-renew** (`com.quantisan.agy-auto-renew.plist`):
+- Runs Monday-Friday at 4:30 AM (catches up on wake if asleep)
+- Executes `launch-agents/agy-auto-renew.sh` (`agy -p "ping" --model gemini-4-hydrogen-low`) and deletes its throwaway conversation
+- Logs to `~/.agy-cron.log`
+- Starts the daily 5-hour Gemini quota window early
 
 ### Coding Agent Configuration
 

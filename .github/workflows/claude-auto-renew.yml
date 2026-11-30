@@ -2,8 +2,8 @@ name: Claude Auto-Renew
 
 on:
   schedule:
-    # Mon-Fri 4:05 AM JST = Sun-Thu 19:05 UTC
-    - cron: "5 19 * * 0-4"
+    # Mon-Fri 4:30 AM JST = Sun-Thu 19:30 UTC
+    - cron: "30 19 * * 0-4"
   workflow_dispatch: # Allow manual trigger
 
 jobs:

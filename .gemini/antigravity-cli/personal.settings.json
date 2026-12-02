@@ -8,5 +8,13 @@
   },
   "voice": {
     "voiceMode": "dictation"
+  },
+  "permissions": {
+    "allow": [
+      "command(git add)",
+      "command(git commit)",
+      "command(git apply --cached)",
+      "command(git restore --staged)"
+    ]
   }
 }

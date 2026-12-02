@@ -22,7 +22,8 @@ Organize pending Git changes into logical commits—each telling one coherent st
    - If nothing is in scope, stop and report that there is nothing to commit.
 3. Partition the in-scope changes into coherent groups (typically 1–4). Leave out anything that does not fit a coherent group—especially questionable, unrelated, temporary/scratch, or sensitive untracked files (e.g., secrets, local `.env` files).
 4. Prepare and commit each group in turn, without pausing for confirmation:
-   - When splitting pre-staged changes across groups, unstage only as needed to isolate the current group without altering working-tree contents, and only re-stage changes from the original staged set.
+   - In sandboxed environments where `.git/` is read-only or commits are GPG-signed, run Git write commands (`git add`, `git commit`, `git apply --cached`, `git restore --staged`) outside the sandbox (e.g., `BypassSandbox: true`) rather than attempting them sandboxed first.
+   - When splitting pre-staged changes across groups, unstage only as needed (e.g., `git restore --staged`) to isolate the current group without altering working-tree contents, and only re-stage changes from the original staged set.
    - Stage only the paths or hunks for the current group. When one file contains unrelated changes, use non-interactive patch staging (e.g., `git apply --cached`) only when hunks are cleanly separable—never use interactive `git add -p`. If hunks are entangled, leave the mixed file unstaged and note it.
    - Verify `git diff --cached` and `git status --short` contain exactly the current group.
    - Write the commit message following `## Commit Messages`, commit the group, and repeat for the remaining groups.

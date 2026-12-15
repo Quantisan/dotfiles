@@ -96,7 +96,7 @@
     "mode": "hold"
   },
   "skipWorkflowUsageWarning": true,
-  "theme": "light",
+  "theme": "auto",
   "preferredNotifChannel": "ghostty",
   "precomputeCompactionEnabled": true,
   "idleCompaction": false,

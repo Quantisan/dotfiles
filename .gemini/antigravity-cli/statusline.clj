@@ -60,6 +60,21 @@
       (str/ends-with? label "-weekly") (str (subs label 0 (- (count label) 7)) "-7d")
       :else                            label)))
 
+(defn quota-sort-key
+  "Sort key ordering quota buckets by family (gemini, 3p, other), then window (short, weekly, other), then label."
+  [raw-label short? label]
+  (let [lower       (str/lower-case raw-label)
+        family-rank (cond
+                      (str/starts-with? lower "gemini-") 0
+                      (str/starts-with? lower "3p-")     1
+                      :else                              2)
+        window-rank (cond
+                      short?                                             0
+                      (or (str/includes? lower "week")
+                          (str/includes? lower "7d"))                    1
+                      :else                                              2)]
+    [family-rank window-rank label]))
+
 (defn quota-entries
   "Normalizes agy's quota map for the active model family into sorted bucket records."
   [quota model now-seconds]
@@ -72,15 +87,14 @@
                               (not (and skip-prefix
                                         (str/starts-with? (str/lower-case raw-label) skip-prefix))))
                      (let [short?  (short-window? raw-label reset_in_seconds)
+                           label   (short-quota-label raw-label (boolean skip-prefix))
                            instant (parse-reset-instant reset_time reset_in_seconds now-seconds)]
-                       {:label        (short-quota-label raw-label (boolean skip-prefix))
-                        :left         (Math/round (* 100.0 (double remaining_fraction)))
-                        :resets       (format-instant instant (if short? "HH:mm" "EEE HH:mm"))
-                        :show-resets  (if short? :always :when-low)
-                        :sort-seconds (if (number? reset_in_seconds)
-                                        (long reset_in_seconds)
-                                        Long/MAX_VALUE)})))))
-         (sort-by (juxt :sort-seconds :label)))))
+                       {:label       label
+                        :left        (Math/round (* 100.0 (double remaining_fraction)))
+                        :resets      (format-instant instant (if short? "HH:mm" "EEE HH:mm"))
+                        :show-resets (if short? :always :when-low)
+                        :sort-key    (quota-sort-key raw-label short? label)})))))
+         (sort-by :sort-key))))
 
 (defn status-from-input
   "Pulls the displayed fields out of agy's session JSON."

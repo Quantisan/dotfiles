@@ -96,7 +96,7 @@ One rule decides where a file lives: **shared by all agents → `agents/`; used 
 
 The `link` and `link_entries` calls in `bootstrap.sh` are the complete list of what is linked where; read them there rather than copying the list here.
 
-- `agents/clojure.md` is linked to `~/.agents/clojure.md` because the global rules refer to that path.
+- `agents/engineering.md` and `agents/clojure.md` are linked to `~/.agents/` because the global rules refer to those paths.
 - Codex and agy read `~/.agents/skills` natively; Claude Code does not, so shared skills are also linked into `~/.claude/skills`.
 - Directories that other tools also write to are linked entry by entry, never as a whole: `~/.agents/` (skills installer lock file), `~/.claude/{skills,commands,workflows}` (Claude's `skills/synced`, reckon's `rk-*.md` commands), and `~/.codex/skills` (Codex's `.system`). Bootstrap removes dangling links that point into this repo (for example after a skill is renamed), and warns and skips if a real directory differing from the repo's already sits where a link belongs.
 - `.claude/settings.json` is symlinked, so Claude's runtime permission changes appear as git modifications in this repo.

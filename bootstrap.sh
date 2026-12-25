@@ -86,9 +86,10 @@ function doIt() {
         ln -shf "$repo_dir/templates/" ~/Library/Application\ Support/io.datasette.llm/templates
 
         ## Shared by all agents: skills (Codex and agy read ~/.agents/skills; Claude Code
-        ## does not, so it gets its own links), Clojure conventions, and global rules
+        ## does not, so it gets its own links), engineering and Clojure rules, and global rules
         link_entries "$repo_dir/agents/skills" ~/.agents/skills
         link_entries "$repo_dir/agents/skills" ~/.claude/skills
+        link "$repo_dir/agents/engineering.md" ~/.agents/engineering.md
         link "$repo_dir/agents/clojure.md" ~/.agents/clojure.md
         link "$repo_dir/agents/AGENTS.md" ~/.claude/CLAUDE.md
         link "$repo_dir/agents/AGENTS.md" ~/.codex/AGENTS.md
